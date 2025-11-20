@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> Manage Booking</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: white;
+      font-family: Rockwell;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+      /*Heading with navigation */
+
+    .header {
+      height: 110px;
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo img {
+      height: 250px;
+      width: auto;
+    }
+
+    .nav-links-header ul {
+      list-style-type: none;
+      display: flex;
+      gap: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links-header li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links-header li a:hover,
+    .nav-links-header li a.active {
+      background-color: white;
+      color: black;
+      border-radius: 4px;
+    }
+
+    .wrapper {
+      width: 100%;
+      min-height: 620px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0;
+    }
+
+    .main-container {
+      display: flex;
+      width: 100%;
+      max-width: 1400px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-section {
+      flex: 1;
+      padding: 50px 45px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(135deg, #e3f2fd, #ffffff);
+      border-top-left-radius: 20px;
+      border-bottom-left-radius: 20px;
+      position: relative;
+      font-size:14px;
+    }
+
+    .form-section h1 {
+text-align:center;
+      color: #1d4a89;
+      font-size: 28px;
+      margin-bottom: 15px;
+    }
+
+    .form-section p {
+text-align:center;
+      color: #444;
+      margin-bottom: 30px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .form-group {
+     width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+    }
+
+    .form-group label {
+  align-self: flex-start;
+  margin-left: 20%;
+  font-weight: bold;
+  color: #0033cc;
+  margin-bottom: 6px;
+  font-size: 13px;
+    }
+
+    .form-group input {
+     text-align:center;
+      width: 60%;
+      padding: 10px 12px; 
+      border: 1px solid;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .button-group {
+     margin-left: 27%;
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-back {
+      background-color: white;
+      color: darkred;
+      border: 2px solid darkred;
+    }
+
+    .btn-back:hover {
+      background-color: darkred;
+      color: white;
+    }
+
+    .btn-continue {
+      background: linear-gradient(to right, #0044cc, #007bff);
+      color: white;
+    }
+
+    .btn-continue:hover {
+      opacity: 0.9;
+    }
+
+    .btn-cancel {
+      background: linear-gradient(to right, #d32f2f, #f44336);
+      color: white;
+    }
+
+    .btn-cancel:hover {
+      opacity: 0.9;
+    }
+
+    .btn-change {
+      background: linear-gradient(to right, #1565c0, #42a5f5);
+      color: white;
+    }
+
+    .btn-change:hover {
+      opacity: 0.9;
+    }
+
+    .cancel-options {
+      margin-top: 30px;
+      background-color: #fff7f7;
+      padding: 20px;
+      border: 1px solid darkred;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .cancel-options h3 {
+      margin-bottom: 10px;
+      color: red;
+    }
+
+    .cancel-options p {
+      font-size: 15px;
+      color: red;
+      margin-bottom: 15px;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 30px;
+      padding: 20px;
+      background-color: lightgreen;
+      color:green;
+      border: 1px solid green;
+      border-radius: 10px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .success-message::before {
+      content: '✅ ';
+      font-size: 20px;
+    }
+
+    .image-section {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    .image-section img {
+      width: 110%; 
+      height: 110%;
+      object-fit: cover;
+      border-top-right-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .form-section,
+      .image-section {
+        width: 100%;
+        height: auto;
+        border-radius: 0;
+      }
+
+      .image-section img {
+  width: 400px;
+  height: 100%;
+  object-fit: cover;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+      }
+    }
+
+
+           /* Footer  */
+
+    .footer {
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      color: white;
+      height: 220px;
+      font-weight: bold;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .logo-section {
+      flex: 1 1 220px;
+    }
+
+    .logo-section img {
+      max-width: 260px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .logo-section img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .section {
+      flex: 1 1 180px;
+    }
+
+    .section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section h3::after {
+      content: '';
+      width: 40px;
+      height: 3px;
+      background: white;
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      border-radius: 2px;
+    }
+
+    .section a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .section a:hover {
+      color:black;
+      transform: translateX(6px);
+    }
+
+    .contact-info span {
+      display: block;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .follow-us {
+      margin-top: 15px;
+    }
+
+    .follow-us img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .follow-us img:hover {
+      transform: scale(1.2);
+    }
+
+    .newsletter {
+      flex: 1 1 240px;
+    }
+
+    .newsletter h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      width: 180px;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding: 8px 10px;
+      background-color:white;
+      color: navy;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      width: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .newsletter button:hover {
+      background-color: grey;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 20px;
+      }
+
+      .logo-section, .section, .newsletter {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <img src="Images\final Logo.png" />
+      </div>
+      <div class="nav-links-header">
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="About us.html">About Us</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="ContactUs.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+<br>
+  <div class="wrapper">
+    <div class="main-container">
+
+      <div class="form-section">
+        <h1>Manage My Booking</h1>
+        <p>
+          Take control of your SunEco Travel plans with ease. Enter your booking reference and last name to continue.
+        </p>
+
+        <div class="form-group">
+          <label for="booking-ref">Booking Reference *</label>
+          <input type="text" id="booking-ref" placeholder="Enter booking reference" />
+        </div>
+
+        <div class="form-group">
+          <label for="last-name">Last Name *</label>
+          <input type="text" id="last-name" placeholder="Enter last name" />
+        </div>
+
+        <div class="button-group" id="initial-buttons">
+          <button class="btn btn-back" onclick="window.location.href='ContactUs.html'">BACK</button>
+          <button class="btn btn-continue" id="continueBtn">CONTINUE</button>
+        </div>
+
+        <div class="button-group" id="flight-options" style="display: none;">
+          <button class="btn btn-cancel" id="cancelFlightBtn">✖ Cancel Flight</button>
+          <button class="btn btn-change" onclick="window.location.href='pricing.html'">✈ Change Flight</button>
+        </div>
+
+        <div class="cancel-options" id="cancelOptions">
+          <h3>Are you sure you want to cancel?</h3>
+          <p>This action cannot be undone. Please confirm your cancellation below.</p>
+          <div class="button-group">
+            <button class="btn btn-cancel" id="confirmCancelBtn">Yes, Cancel</button>
+            <button class="btn btn-continue" id="goBackBtn">No, Go Back</button>
+          </div>
+        </div>
+      <div class="success-message" id="successMessage">
+          Your booking has been cancelled <strong>SUCCESSFULLY</strong>.<br />
+          We will send you an email confirming your cancellation <strong>SHORTLY</strong>!
+        </div>
+      </div>
+
+      <div class="image-section">
+        <img src="Images\PHOTO.png"  />
+      </div>
+    </div>
+  </div>
+<br>
+  <div class="container">
+
+    <footer class="footer">
+      <div class="logo-section">
+        <img src="Images\final Logo.png" />
+      </div>
+      <div class="section company">
+        <h3>Company</h3>
+        <a href="Home.html">Our Home</a>
+        <a href="About us.html">Who We Are</a>
+        <a href="Gallery.html">Our Gallery</a>
+        <a href="pricing.html">Our Prices</a>
+        <a href="ContactUs.html">Contact Us</a>
+      </div>
+      <div class="section contact-us">
+        <h3>Contact Us</h3>
+        <div class="contact-info">
+          <span>Call: +021-210-0129</span>
+          <span>Email: sunecotravels@airports.co.za</span>
+        </div>
+        <h3>Follow Us</h3>
+        <div class="follow-us">
+          <img src="Images/WhatsApp.png" />
+          <img src="Images/ig.png"  />
+          <img src="Images/facebook.png" />
+          <img src="Images/mail.png"/>
+        </div>
+      </div>
+      <div class="newsletter">
+        <h3>GET EXCLUSIVE INSPIRATION FOR YOUR NEXT</h3>
+        <form>
+          <input type="email" placeholder="Email Address" required />
+          <button type="submit">Sign Up!</button>
+  
+  <script>
+    const continueBtn = document.getElementById('continueBtn');
+    const initialButtons = document.getElementById('initial-buttons');
+    const flightOptions = document.getElementById('flight-options');
+    const cancelFlightBtn = document.getElementById('cancelFlightBtn');
+    const cancelOptions = document.getElementById('cancelOptions');
+    const goBackBtn = document.getElementById('goBackBtn');
+    const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+    const successMessage = document.getElementById('successMessage');
+
+    continueBtn.addEventListener('click', () => {
+      initialButtons.style.display = 'none';
+      flightOptions.style.display = 'flex';
+    });
+
+    cancelFlightBtn.addEventListener('click', () => {
+      cancelOptions.style.display = 'block';
+      successMessage.style.display = 'none';
+    });
+
+    goBackBtn.addEventListener('click', () => {
+      cancelOptions.style.display = 'none';
+    });
+
+    confirmCancelBtn.addEventListener('click', () => {
+      cancelOptions.style.display = 'none';
+      successMessage.style.display = 'block';
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About Us</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: white;
+      font-family: Rockwell;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+      /*Heading with navigation */
+
+    .header {
+      height: 110px;
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo img {
+      height: 250px;
+      width: auto;
+    }
+
+    .nav-links-header ul {
+      list-style-type: none;
+      display: flex;
+      gap: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links-header li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links-header li a:hover,
+    .nav-links-header li a.active {
+      background-color: white;
+      color: black;
+      border-radius: 4px;
+    }
+
+
+            /* About Content */
+
+
+
+    .about-section {
+     font-weight: normal;
+      max-width: 900px;
+      margin: 40px auto;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .about-section h1 {
+      font-size: 40px;
+      font-weight: bold;
+      color: black;
+      margin-bottom: 10px;
+    }
+
+    .about-section .line {
+      width: 60px;
+      height: 4px;
+      background-color: #0071ce;
+      margin: 0 auto 30px;
+    }
+
+    .about-section p {
+      font-size: 18px;
+      line-height: 1.6;
+      color: black;
+    }
+
+    .image-row {
+      display: flex;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .image-third {
+      flex: 1 1 33.33%;
+      position: relative;
+      overflow: hidden;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+    }
+
+    .image-third img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+      z-index: 0;
+      transition: transform 0.4s ease;
+    }
+
+    .image-third:hover img {
+      transform: scale(1.1);
+    }
+
+    .image-third span {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 768px) {
+      .image-third {
+        flex: 1 1 100%;
+        height: 200px;
+        font-size: 24px;
+      }
+    }
+
+    .mission-people-section {
+      max-width: 1000px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    .mission-people-section h2 {
+      font-size: 32px;
+      font-weight: bold;
+      color: black;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .mission-people-section h3 {
+      font-size: 24px;
+      color: #0071ce;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .mission-people-section p {
+      font-weight: normal;
+      font-size: 18px;
+      color: black;
+      line-height: 1.6;
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto 40px;
+    }
+
+    .people-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .people-gallery img {
+      width: 220px;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.4s ease;
+    }
+
+    .people-gallery img:hover {
+      transform: scale(1.08);
+    }
+
+    @media (max-width: 768px) {
+      .people-gallery img {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+      }
+    }
+
+           /* Footer  */
+
+    .footer {
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      color: white;
+      height: 220px;
+      font-weight: bold;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .logo-section {
+      flex: 1 1 220px;
+    }
+
+    .logo-section img {
+      max-width: 260px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .logo-section img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .section {
+      flex: 1 1 180px;
+    }
+
+    .section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section h3::after {
+      content: '';
+      width: 40px;
+      height: 3px;
+      background: white;
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      border-radius: 2px;
+    }
+
+    .section a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .section a:hover {
+      color:black;
+      transform: translateX(6px);
+    }
+
+    .contact-info span {
+      display: block;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .follow-us {
+      margin-top: 15px;
+    }
+
+    .follow-us img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .follow-us img:hover {
+      transform: scale(1.2);
+    }
+
+    .newsletter {
+      flex: 1 1 240px;
+    }
+
+    .newsletter h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      width: 180px;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding: 8px 10px;
+      background-color:white;
+      color: navy;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      width: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .newsletter button:hover {
+      background-color: grey;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 20px;
+      }
+
+      .logo-section, .section, .newsletter {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <img src="Images\final Logo.png">
+      </div>
+      <div class="nav-links-header">
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="About us.html">About Us</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="ContactUs.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <br>
+
+  <section class="about-section">
+    <h1>About Us</h1>
+    <div class="line"></div>
+    <p>
+      What started with a single aircraft and a vision to connect the world, has grown over the last 40 years into one of the most trusted names in air travel.
+      Each year, Sun Eco Travel Airlines serves over 150 million passengers across 6 continents and 90+ countries.
+      With a fleet of 500+ modern aircraft and a team of over 100,000 dedicated professionals, we continue to lead in safety, sustainability, and customer experience.
+      We’re committed to making air travel more accessible and enjoyable, bringing the world closer one flight at a time.
+    </p>
+  </section>
+
+  <div class="image-row">
+    <div class="image-third">
+      <img src="Images\planes.jpg">
+      <span>Our Fleet</span>
+    </div>
+    <div class="image-third">
+      <img src="Images\destination.jpg">
+      <span>Destinations</span>
+    </div>
+    <div class="image-third">
+      <img src="Images\family.jpg" >
+      <span>Services</span>
+    </div>
+  </div>
+
+  <div class="mission-people-section">
+
+    <h2>OUR MISSION</h2>
+    <h3>Connecting the world, one flight at a time</h3>
+    <p>
+      We help people reach new destinations by making air travel more accessible, enjoyable, and reliable.
+      We believe the future of travel should include more people, not fewer — so we’re lowering barriers
+      and expanding our routes to connect more communities around the globe.
+    </p>
+
+
+    <h2>OUR PEOPLE</h2>
+    <h3>Building a team that takes flight</h3>
+    <p>
+      Sun Eco Travel Airlines has grown from a small crew with a single aircraft to a global team of over 100,000 aviation professionals.
+      With every takeoff, we carry the passion of those who work behind the scenes and on the frontlines.
+      We're innovators, explorers, and lifelong learners — driven to make every journey safe, seamless, and memorable.
+    </p>
+
+
+    <div class="people-gallery">
+      <img src="Images\odz.png" >
+      <img src="Images\mila.png">
+      <img src="Images\sane.png">
+    </div>
+  </div>
+
+
+  <footer class="footer">
+  <div class="logo-section">
+    <img src="Images\final Logo.png" />
+
+  </div>
+  <div class="section company">
+    <h3>Company</h3>
+    <a href="Home.html">Our Home</a>
+    <a href="About us.html">Who We Are</a>
+    <a href="Gallery.html">Our Gallery</a>
+    <a href="pricing.html">Our Prices</a>
+    <a href="ContactUs.html">Contact Us</a>
+  </div>
+  <div class="section contact-us">
+    <h3>Contact Us</h3>
+    <div class="contact-info">
+      <span>Call: +021-210-0129</span>
+      <span>Email: sunecotravels@airports.co.za</a></span>
+    </div>
+    <h3>Follow Us</h3>
+    <div class="follow-us">
+      <img src="Images/WhatsApp.png">
+      <img src="Images/ig.png" >
+      <img src="Images/facebook.png">
+      <img src="Images/mail.png">
+    </div>
+  </div>
+  <div class="newsletter">
+    <h3>GET EXCLUSIVE INSPIRATION FOR YOUR NEXT</h3>
+    <form>
+      <input type="email" placeholder="Email Address" required />
+      <button type="submit">Sign Up!</button>
+    </form>
+  </div>
+
+</footer>
+  </div>
+</body>
+</html>
+
+

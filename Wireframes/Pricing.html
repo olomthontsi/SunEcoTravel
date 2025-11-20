@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Wireframe Layout</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      background-color: white;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+
+    header, nav, footer {
+      background-color: black;
+      color: white;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+	  font-size: 20px;
+    }
+
+    header {
+      height: 110px;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      height: 300px;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .main {
+	justify-content:center;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .content-left {
+      width:519px;
+      height: 518px;
+      background-color:black;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .content-right {
+      width: 519px;
+      height: 519px;
+      background-color:black;
+      color:  white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    footer {
+      height: 220px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>HEADER 100% x 150px</header>
+    <nav>NAVIGATION 100% x 300px</nav>
+    <div class="main">
+      <div class="content-left">content  x 518px</div>
+      <div class="content-right">CONTENT 519 x 519 px</div>
+    </div>
+    <footer>FOOTER 100% x 220 px</footer>
+  </div>
+</body>
+</html>

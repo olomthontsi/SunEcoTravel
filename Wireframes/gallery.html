@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gallery Wireframe</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .header,
+    .scroll-gallery, 
+    .footer {
+      background-color: black;
+      color: white;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .header {
+      height: 110px;
+    }
+
+    
+    .scroll-gallery {
+      height: 250px;
+      margin-top: 10px;
+    }
+
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .content {
+      height: 340px;
+      background-color: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 10px;
+    }
+
+    .footer {
+      height: 220px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">HEADER 100% x 150 PX</div>
+    <div class="scroll-gallery">SCROLLING GALLERY 100% x 250px</div>
+    <br>
+
+    <div class="gallery">
+      <div class="content">CONTENT 1<br>100% x 256 PX</div>
+      <div class="content">CONTENT 2<br>100% x 256 PX</div>
+      <div class="content">CONTENT 3<br>100% x 256 PX</div>
+      <div class="content">CONTENT 4<br>100% x 256 PX</div>
+      <div class="content">CONTENT 5<br>100%% x 256 PX</div>
+      <div class="content">CONTENT 6<br>100% x 256 PX</div>
+      <div class="content">CONTENT 1<br>100% x 256 PX</div>
+      <div class="content">CONTENT 2<br>100% x 256 PX</div>
+      <div class="content">CONTENT 3<br>100% x 256 PX</div>
+      <div class="content">CONTENT 4<br>100% x 256 PX</div>
+      <div class="content">CONTENT 5<br>100% x 256 PX</div>
+      <div class="content">CONTENT 6<br>100% 256 PX</div>
+    </div>
+<br>
+
+    <div class="footer">FOOTER 100% x 220 PX</div>
+  </div>
+</body>
+</html>

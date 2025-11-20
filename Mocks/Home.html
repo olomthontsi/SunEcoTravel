@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>142303329 - My Home</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: white;
+      font-family: Rockwell;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /*Heading with navigation */
+
+    .header {
+      height: 110px;
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo img {
+      height: 250px;
+      width: auto;
+    }
+
+    .nav-links-header ul {
+      list-style-type: none;
+      display: flex;
+      gap: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links-header li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links-header li a:hover,
+    .nav-links-header li a.active {
+      background-color: white;
+      color: black;
+      border-radius: 4px;
+    }
+
+    /* Slideshow banner */
+
+    .slideshow-container {
+      max-width: 100%;
+      position: relative;
+      margin-bottom: 0; 
+    }
+
+    .mySlides {
+      display: none;
+    }
+
+    img {
+      vertical-align: middle;
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      width: auto;
+      padding: 16px;
+      margin-top: -22px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      transition: 0.6s ease;
+      border-radius: 0 3px 3px 0;
+      user-select: none;
+    }
+
+    .next {
+      right: 0;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .prev:hover, .next:hover {
+      background-color: rgba(0,0,0,0.8);
+    }
+
+    .text {
+      color: white;
+      font-size: 15px;
+      padding: 8px 12px;
+      position: absolute;
+      bottom: 8px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .fade {
+      animation-name: fade;
+      animation-duration: 1.5s;
+    }
+
+    @keyframes fade {
+      from {opacity: .4}
+      to {opacity: 1}
+    }
+
+    @media only screen and (max-width: 300px) {
+      .prev, .next, .text {font-size: 11px}
+    }
+
+    .text-overlay {
+      position: absolute;
+      top: 45%;
+      left: -90%;
+      transform: translateY(-50%);
+      font-size: 49px;
+      color: white;
+      font-family: sans-serif;
+      font-weight: bold;
+      animation: slideIn 3s forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        left: 42%;
+        transform: translate(-50%, -50%);
+      }
+    }
+    .slogan-overlay {
+      position: absolute;
+      top: 55%;
+      right: -50%;
+      font-size: 24px;
+      color: white;
+      font-style: italic;
+      font-weight: bold;
+      white-space: nowrap;
+      animation: slideRightToLeft 3s forwards;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    }
+
+    @keyframes slideRightToLeft {
+      to {
+        right: 47%;
+      }
+    }
+    .book-now {
+      position: absolute;
+      top: 57%;
+      left: 12%;
+      width: 182px;
+      height: 50px;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      font-size: 0;
+    }
+
+    .book-now:hover {
+      outline: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 22px;
+    }
+
+    .title {
+      text-align: center;
+      margin-top: 0;
+      padding-top: 0;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .title h2 {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-weight: bold;
+      font-size: 28px;
+      margin-bottom: 8px;
+      display: inline-block;
+      position: relative;
+    }
+
+    .title h2::before,
+    .title h2::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 90px;
+      height: 2px;
+      background-color: black;
+    }
+
+    .title h2::before {
+      left: -90px;
+    }
+
+    .title h2::after {
+      right: -90px;
+    }
+
+    .title p {
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      color: navy;
+      margin-top: 4px;
+      font-style: italic;
+    }
+
+
+           /* Content */ 
+
+
+    .mycontent {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 20px;
+    }
+
+    .imagecards {
+      height: 290px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .imagecards:hover {
+      transform: scale(1.03);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .imagecards img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .imagecards:hover img {
+      transform: scale(1.05);
+    }
+
+    .text-content {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      background: rgba(0, 43, 87, 0.8);
+      color: white;
+      text-align: center;
+      padding: 12px 10px;
+    }
+
+    .text-content h3 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 1px;
+    }
+
+    .text-content p {
+      margin: 5px 0 0;
+      font-size: 14px;
+      font-weight: bold;
+      color: orange;
+    }
+  
+    /* Footer  */
+
+    .footer {
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      color: white;
+      height: 220px;
+      font-weight: bold;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .logo-section {
+      flex: 1 1 220px;
+    }
+
+    .logo-section img {
+      max-width: 260px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .logo-section img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .section {
+      flex: 1 1 180px;
+    }
+
+    .section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section h3::after {
+      content: '';
+      width: 40px;
+      height: 3px;
+      background: white;
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      border-radius: 2px;
+    }
+
+    .section a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .section a:hover {
+      color:black;
+      transform: translateX(6px);
+    }
+
+    .contact-info span {
+      display: block;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .follow-us {
+      margin-top: 15px;
+    }
+
+    .follow-us img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .follow-us img:hover {
+      transform: scale(1.2);
+    }
+
+    .newsletter {
+      flex: 1 1 240px;
+    }
+
+    .newsletter h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      width: 180px;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding: 8px 10px;
+      background-color:white;
+      color: navy;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      width: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .newsletter button:hover {
+      background-color: grey;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 20px;
+      }
+
+      .logo-section, .section, .newsletter {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <img src="Images/final Logo.png">
+      </div>
+      <div class="nav-links-header">
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="About us.html">About Us</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="ContactUs.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+<br>
+
+    <div class="slideshow-container">
+      <div class="mySlides fade">
+        <img src="Images/O.png" style="width:100%">
+        <div class="text-overlay">BOOK CHEAP FLIGHTS</div>
+        <div class="slogan-overlay">"ELEVATE YOUR JOURNEY WITH US"</div>
+      </div>
+      <div class="mySlides fade">
+        <img src="Images/b.png" style="width:100%">
+        <a href="pricing.html" class="book-now" aria-label="Book Now">Book Now</a>
+      </div>
+      <a class="prev" onclick="plusSlides(-1)">❮</a>
+      <a class="next" onclick="plusSlides(1)">❯</a>
+    </div>
+<br>
+
+    <div class="title">
+      <h2>Find a Tour By Destination</h2>
+      <p>"Travel to any corner of the world, without going around in circles"</p>
+    </div>
+
+    <div class="mycontent">
+      <div class="imagecards">
+        <img src="Images/Cape.jpg">
+        <div class="text-content">
+          <h3>CAPE TOWN</h3>
+          <p>FOR R1,950 PER NIGHT</p>
+        </div>
+      </div>
+      <div class="imagecards">
+        <img src="Images/pretoria.jpg">
+        <div class="text-content">
+          <h3>PRETORIA</h3>
+          <p>FOR R1,700 PER NIGHT</p>
+        </div>
+      </div>
+      <div class="imagecards">
+        <img src="Images/duurban.jpg">
+        <div class="text-content">
+          <h3>DURBAN</h3>
+          <p>FOR R1,500 PER NIGHT</p>
+        </div>
+      </div>
+<div class="imagecards">
+    <img src="Images/jk.jpg">
+    <div class="text-content">
+      <h3>JOHANNESBURG</h3>
+      <p>FOR R1,650 PER NIGHT</p>
+    </div>
+  </div>
+ <div class="imagecards">
+        <img src="Images/europe.jpg">
+        <div class="text-content">
+          <h3>EUROPE</h3>
+          <p>FOR R4,350 PER NIGHT</p>
+        </div>
+      </div>
+      <div class="imagecards">
+        <img src="Images/greece.jpg">
+        <div class="text-content">
+          <h3>GREECE</h3>
+          <p>FOR R6,200 PER NIGHT</p>
+        </div>
+      </div>
+      <div class="imagecards">
+        <img src="Images/fiji.jpg">
+        <div class="text-content">
+          <h3>FIJI</h3>
+          <p>FOR R3,590 PER NIGHT</p>
+        </div>
+      </div>
+<div class="imagecards">
+    <img src="Images/tokyo.jpg">
+    <div class="text-content">
+      <h3>TOKYO</h3>
+      <p>FOR R5,680 PER NIGHT</p>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="logo-section">
+    <img src="Images/final Logo.png"  />
+
+  </div>
+  <div class="section company">
+    <h3>Company</h3>
+    <a href="Home.html">Our Home</a>
+    <a href="About us.html">Who We Are</a>
+    <a href="Gallery.html">Our Gallery</a>
+    <a href="pricing.html">Our Prices</a>
+    <a href="ContactUs.html">Contact Us</a>
+  </div>
+  <div class="section contact-us">
+    <h3>Contact Us</h3>
+    <div class="contact-info">
+      <span>Call: +021-210-0129</span>
+      <span>Email: sunecotravels@airports.co.za</span>
+    </div>
+    <h3>Follow Us</h3>
+    <div class="follow-us">
+          <img src="Images/WhatsApp.png" />
+          <img src="Images/ig.png"  />
+          <img src="Images/facebook.png" />
+          <img src="Images/mail.png"/>
+    </div>
+  </div>
+  <div class="newsletter">
+    <h3>GET EXCLUSIVE INSPIRATION FOR YOUR NEXT</h3>
+    <form>
+      <input type="email" placeholder="Email Address" required />
+      <button type="submit">Sign Up!</button>
+    </form>
+  </div>
+
+</footer>
+    </div>
+  <script>
+    let slideIndex = 1;
+    showSlides(slideIndex);
+
+    function plusSlides(n) {
+      showSlides(slideIndex += n);
+    }
+
+    function currentSlide(n) {
+      showSlides(slideIndex = n);
+    }
+
+    function showSlides(n) {
+      let i;
+      let slides = document.getElementsByClassName("mySlides");
+      if (n > slides.length) { slideIndex = 1 }
+      if (n < 1) { slideIndex = slides.length }
+      for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+      }
+      slides[slideIndex - 1].style.display = "block";
+    }
+  </script>
+</body>
+</html>

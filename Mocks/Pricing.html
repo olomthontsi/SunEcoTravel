@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pricing</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: white;
+      font-family: Rockwell;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    /*Heading with navigation */
+
+    .header {
+      height: 110px;
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo img {
+      height: 250px;
+      width: auto;
+    }
+
+    .nav-links-header ul {
+      list-style-type: none;
+      display: flex;
+      gap: 20px;
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links-header li a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: background 0.3s ease;
+    }
+
+    .nav-links-header li a:hover,
+    .nav-links-header li a.active {
+      background-color: white;
+      color: black;
+      border-radius: 4px;
+    }
+
+
+       /* Banner  */
+
+
+     .banner {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      }
+
+      .banner img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     display: block;
+     }
+
+     .banner::before {
+     content: "";
+     position: absolute;
+     width: 100%;
+     height: 100%;
+     background: linear-gradient(to bottom right, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6));
+     z-index: 1;
+}
+
+     .banner-text {
+     position: absolute;
+     top: 20%;
+     left: 3%;
+     z-index: 2;
+     transform: translate(-50%, -50%);
+     width: 100%;
+     max-width: 1000px;
+     text-align: left;
+     color: white;
+     animation: float 6s ease-in-out infinite;
+     }
+
+     .text-left {
+     font-size: 48px;
+     font-weight: 900;
+     text-transform: uppercase;
+     letter-spacing: 2px;
+     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+     opacity: 0;
+     animation: fadeInUp 1.2s ease-out forwards;
+}
+
+     .text-right {
+     font-size: 24px;
+     font-weight: 600;
+     margin-top: 12px;
+     letter-spacing: 1px;
+     text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.5);
+     opacity: 0;
+     animation: fadeInUp 1.2s ease-out 0.5s forwards;
+   }
+
+     @keyframes fadeInUp {
+     0% {
+     transform: translateY(60px);
+     opacity: 0;
+     }
+     100% {
+     transform: translateY(0);
+     opacity: 1;
+  }
+}
+     @keyframes float {
+     0% {
+     transform: translateY(0);
+     }
+     50% {
+     transform: translateY(-6px);
+     }
+     100% {
+     transform: translateY(0);
+  }
+}
+ 
+              /*Content   */
+
+
+     .container1 {
+  width: 100%;
+  max-width: 100%;
+  padding: 0 20px;
+  margin: 0 auto;
+         }
+    .content {
+      display: flex;
+      max-width: 1100px;
+      margin: auto;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .left-panel, .right-panel {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	  gap: 20px;
+     flex: 2;
+     min-width: 300px;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    select, input[type="date"] {
+      width: 100%;
+      padding: 10px;
+      height: 42px;
+      border: 1px solid black;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .traveler-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+
+    .traveler-box span {
+      flex: 1;
+    }
+
+    .counter {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .counter button {
+      padding: 5px 10px;
+      font-size: 18px;
+      border: none;
+      background: green;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+
+
+    .search-btn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      font-size: 16px;
+      background: #04aa6d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background-color 0.3s ease;
+    }
+
+    .search-btn:hover {
+      background: green;
+    }
+
+    .right-panel h2 {
+      text-align: center;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .radio-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .radio-group label {
+      cursor: pointer;
+    }
+
+    .deal {
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .deal:hover {
+      box-shadow: 0 0 10px navy;
+    }
+
+    .deal-left {
+      flex: 1;
+    }
+
+    .deal-left h4 {
+      margin: 0 0 5px;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .deal-left p {
+      margin: 3px 0;
+      font-size: 14px;
+      color: gray;
+    }
+
+    .deal-right {
+      text-align: right;
+      min-width: 120px;
+    }
+
+    .price {
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: black;
+    }
+
+    .book-btn {
+      padding: 8px 14px;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background-color 0.3s ease;
+    }
+
+    .book-btn:hover {
+      background-color: #007a35;
+    }
+
+    .flysafair h4 { color: pink; }
+    .cemair h4    { color: blue; }
+    .delta h4     { color: Red; }
+    .skylink h4   { color: Green; }
+
+    .price-match {
+      margin-top: 20px;
+      background: #f1f8f4;
+      border-left: 4px solid green;
+      padding: 15px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: black;
+      user-select: none;
+    }
+
+    .price-match div {
+      margin-top: 10px;
+    }
+
+    .price-match div:first-child {
+      margin-top: 0;
+    }
+
+
+   /* Footer  */
+
+    .footer {
+      background: linear-gradient(to bottom, #6da9dd, #114a8d);
+      color: white;
+      height: 220px;
+      font-weight: bold;
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 10px;
+    }
+
+    .logo-section {
+      flex: 1 1 220px;
+    }
+
+    .logo-section img {
+      max-width: 260px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .logo-section img:hover {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .section {
+      flex: 1 1 180px;
+    }
+
+    .section h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .section h3::after {
+      content: '';
+      width: 40px;
+      height: 3px;
+      background: white;
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      border-radius: 2px;
+    }
+
+    .section a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .section a:hover {
+      color:black;
+      transform: translateX(6px);
+    }
+
+    .contact-info span {
+      display: block;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .contact-info a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .follow-us {
+      margin-top: 15px;
+    }
+
+    .follow-us img {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin-right: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .follow-us img:hover {
+      transform: scale(1.2);
+    }
+
+    .newsletter {
+      flex: 1 1 240px;
+    }
+
+    .newsletter h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .newsletter form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .newsletter input[type="email"] {
+      padding: 8px 10px;
+      border: none;
+      border-radius: 5px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      width: 180px;
+      outline: none;
+    }
+
+    .newsletter button {
+      padding: 8px 10px;
+      background-color:white;
+      color: navy;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      font-size: 13px;
+      width: 100px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .newsletter button:hover {
+      background-color: grey;
+    }
+
+    @media (max-width: 900px) {
+      .footer {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 40px 20px;
+      }
+
+      .logo-section, .section, .newsletter {
+        flex: 1 1 100%;
+        margin-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">
+        <img src="Images/final Logo.png" >
+      </div>
+      <div class="nav-links-header">
+        <ul>
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="About us.html">About Us</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+          <li><a href="ContactUs.html">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+
+<br>
+
+    <div class="banner">
+       <img src="Images/P.png">
+       <div class="banner-text">
+       <h1 class="text-left">Elevate your journey</h1>
+        <p class="text-right">Escape to the skies on your terms</p>
+    </div>
+    </div>
+
+<br>
+       <div class="container1">
+     <div class="content">
+     <div class="left-panel">
+     <h3>Flight Search</h3>
+
+    <label for="from">From</label>
+    <select id="from" onchange="updateToOptions()">
+      <option value="">Select City</option>
+      <option value="Durban">Durban</option>
+      <option value="Pretoria">Pretoria</option>
+      <option value="Cape Town">Cape Town</option>
+      <option value="Johannesburg">Johannesburg</option>
+      <option value="Limpopo">Limpopo</option>
+      <option value="Lesotho">Lesotho</option>
+    </select>
+
+    <label for="to">To</label>
+    <select id="to">
+      <option value="">Select City</option>
+    </select>
+
+    <label for="date">Date</label>
+    <input type="date" id="date" />
+
+    <h4>Travelers</h4>
+    <div class="traveler-box">
+      <span>Adults</span>
+      <div class="counter">
+        <button onclick="updateTraveler('adult', -1)" id="adult-minus">-</button>
+        <span id="adult-count">1</span>
+        <button onclick="updateTraveler('adult', 1)" id="adult-plus">+</button>
+      </div>
+    </div>
+    <div class="traveler-box">
+      <span>Children</span>
+      <div class="counter">
+        <button onclick="updateTraveler('child', -1)" id="child-minus">-</button>
+        <span id="child-count">0</span>
+        <button onclick="updateTraveler('child', 1)" id="child-plus">+</button>
+      </div>
+    </div>
+
+    <button class="search-btn" onclick="searchFlights()">Search</button>
+
+
+    <div class="price-match">
+      <div>💲 <strong>Price Match Promise</strong><br />Find low prices to destinations worldwide</div>
+      <div>🔄 <strong>Easy Cancellations</strong><br />Convenient self-service options available online</div>
+      <div>📞 <strong>Phone Only Deals!</strong><br />Get personalized assistance, call us at<br /><strong>021-210-0219</strong></div>
+    </div>
+  </div>
+
+
+  <div class="right-panel">
+    <h2>TRENDING DEALS FROM CAPE TOWN</h2>
+    <div class="radio-group">
+      <label><input type="radio" name="tripType" checked /> ROUND TRIP</label>
+      <label><input type="radio" name="tripType" /> ONE WAY</label>
+    </div>
+
+    <div id="results">
+      <div class="deal flysafair">
+        <div class="deal-left">
+          <h4>FlySafair</h4>
+          <p>Cape Town ➡️ Johannesburg</p>
+          <p>Sat, Jun 7 - Mon, Jun 9</p>
+          <p>1 Adult, 0 Children</p>
+        </div>
+        <div class="deal-right">
+          <div class="price">R 2,039</div>
+          <button class="book-btn" onclick="goToCheckout()">BOOK NOW</button>
+        </div>
+      </div>
+
+      <div class="deal cemair">
+        <div class="deal-left">
+          <h4>CemAir</h4>
+          <p>Cape Town ➡️ Durban</p>
+          <p>Thu, Jun 12 - Sun, Jun 15</p>
+          <p>1 Adult, 0 Children</p>
+        </div>
+        <div class="deal-right">
+          <div class="price">R 1,972</div>
+          <button class="book-btn" onclick="goToCheckout()">BOOK NOW</button>
+        </div>
+      </div>
+
+      <div class="deal delta">
+        <div class="deal-left">
+          <h4>Delta</h4>
+          <p>Cape Town ➡️ Lesotho</p>
+          <p>Fri, Jun 20 - Wed, Jun 25</p>
+          <p>1 Adult, 0 Children</p>
+        </div>
+        <div class="deal-right">
+          <div class="price">R 1,799</div>
+          <button class="book-btn" onclick="goToCheckout()">BOOK NOW</button>
+        </div>
+      </div>
+
+      <div class="deal skylink">
+        <div class="deal-left">
+          <h4>SkyLink</h4>
+          <p>Cape Town ➡️ Bloemfontein</p>
+          <p>Sun, Jun 22 - Mon, Jun 23</p>
+          <p>1 Adult, 0 Children</p>
+        </div>
+        <div class="deal-right">
+          <div class="price">R 2,250</div>
+          <button class="book-btn" onclick="goToCheckout()">BOOK NOW</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const allCities = ["Durban", "Pretoria", "Cape Town", "Johannesburg", "Limpopo", "Lesotho"];
+
+  function updateToOptions() {
+    const fromSelect = document.getElementById('from');
+    const toSelect = document.getElementById('to');
+    const fromValue = fromSelect.value;
+
+    toSelect.innerHTML = '<option value="">Select City</option>';
+    allCities.forEach(city => {
+      if (city !== fromValue) {
+        const option = document.createElement('option');
+        option.value = city;
+        option.textContent = city;
+        toSelect.appendChild(option);
+      }
+    });
+  }
+
+  let travelers = {
+    adult: 1,
+    child: 0
+  };
+
+  function updateTraveler(type, change) {
+    const newCount = travelers[type] + change;
+    if (newCount >= 0) {
+      travelers[type] = newCount;
+      document.getElementById(`${type}-count`).textContent = newCount;
+    }
+  }
+
+  function goToCheckout() {
+ 
+    window.location.href = "checkout.html";
+  }
+
+  function searchFlights() {
+    const from = document.getElementById('from').value;
+    const to = document.getElementById('to').value;
+    const date = document.getElementById('date').value;
+    const results = document.getElementById('results');
+
+    if (!from || !to || !date) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    const totalPassengers = travelers.adult + travelers.child;
+    if(totalPassengers === 0) {
+      alert("Please select at least one traveler.");
+      return;
+    }
+
+
+    const priceMap = {
+      "Durban-Johannesburg": 1200,
+      "Durban-Cape Town": 1800,
+      "Durban-Pretoria": 1300,
+      "Durban-Limpopo": 1600,
+      "Durban-Lesotho": 2000,
+      "Cape Town-Johannesburg": 1500,
+      "Cape Town-Durban": 1700,
+      "Pretoria-Johannesburg": 900,
+      "Pretoria-Cape Town": 1600,
+      "Pretoria-Lesotho": 2100,
+      "Limpopo-Johannesburg": 1000,
+      "Limpopo-Lesotho": 2300,
+      "Lesotho-Johannesburg": 2200,
+      "Johannesburg-Cape Town": 1500,
+      "Johannesburg-Durban": 1200,
+      "Johannesburg-Pretoria": 900,
+      "Lesotho-Durban": 2000,
+      "Lesotho-Pretoria": 2100,
+      "Lesotho-Limpopo": 2300,
+    };
+
+    const key = `${from}-${to}`;
+    const reverseKey = `${to}-${from}`;
+    const basePrice = priceMap[key] || priceMap[reverseKey] || 1500;
+
+    const airlines = [
+      { airline: "FlySafair", color: "flysafair" },
+      { airline: "Delta", color: "delta" },
+      { airline: "SkyLink", color: "skylink" },
+      { airline: "CemAir", color: "cemair" }
+    ];
+
+    const flights = airlines.map((a, i) => {
+      const airlineBase = basePrice + (i * 100);
+      return {
+        ...a,
+        price: airlineBase,
+        total: airlineBase * totalPassengers
+      };
+    });
+
+    flights.sort((a,b) => a.total - b.total);
+
+    results.innerHTML = '';
+    flights.forEach(flight => {
+      results.innerHTML += `
+        <div class = "deal ${flight.color}">
+          <div class ="deal-left">
+            <h4>${flight.airline}</h4>
+            <p>${from} ➡️ ${to}</p>
+            <p>Date: ${date}</p>
+            <p>${travelers.adult} Adult(s), ${travelers.child} Child(ren)</p>
+          </div>
+          <div class="deal-right">
+            <div class="price">R ${flight.total.toLocaleString()}</div>
+            <button class="book-btn" onclick="goToCheckout()">BOOK NOW</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+</script>
+
+
+<footer class="footer">
+  <div class="logo-section">
+    <img src="Images\final Logo.png" />
+  </div>
+  <div class="section company">
+    <h3>Company</h3>
+    <a href="Home.html">Our Home</a>
+    <a href="About us.html">Who We Are</a>
+    <a href="Gallery.html">Our Gallery</a>
+    <a href="pricing.html">Our Prices</a>
+    <a href="ContactUs.html">Contact Us</a>
+  </div>
+  <div class="section contact-us">
+    <h3>Contact Us</h3>
+    <div class="contact-info">
+      <span>Call: +021-210-0129</span>
+      <span>Email: sunecotravels@airports.co.za</span>
+    </div>
+    <h3>Follow Us</h3>
+    <div class="follow-us">
+          <img src="Images/WhatsApp.png" />
+          <img src="Images/ig.png"  />
+          <img src="Images/facebook.png" />
+          <img src="Images/mail.png"/>
+    </div>
+  </div>
+  <div class="newsletter">
+    <h3>GET EXCLUSIVE INSPIRATION FOR YOUR NEXT</h3>
+    <form>
+      <input type="email" placeholder="Email Address" required />
+      <button type="submit">Sign Up!</button>
+    </form>
+  </div>
+</footer>
+    </div>
+</body>
+</html>
+
